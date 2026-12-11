@@ -25,7 +25,7 @@
   <meta name="twitter:description" content="Calendrier semestriel interactif et imprimable avec zones scolaires officielles et jours fériés.">
   <meta name="twitter:image" content="https://calendrier.atome-dev.fr/img/preview.png">
 
-  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg" id="favicon">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/popup.css">
@@ -44,6 +44,7 @@
     // Ambiance de Noël pendant tout le mois de décembre (?noel pour la prévisualiser).
     if (new Date().getMonth() === 11 || /[?&]noel\b/.test(location.search)) {
       document.documentElement.classList.add('christmas');
+      document.getElementById('favicon').href = 'img/favicon-christmas.svg';
     }
   </script>
 

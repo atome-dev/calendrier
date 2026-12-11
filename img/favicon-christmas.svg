@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <text y=".9em" font-size="90" transform="translate(2 14) scale(.86)">📅</text>
+    <!-- Bonnet de Noël posé de travers sur le coin du calendrier -->
+    <g transform="rotate(16 60 26)" stroke-linejoin="round">
+        <path d="M32 32 C38 10 56 -2 76 4 C87 7 92 16 91 26 L85 24 C84 16 79 12 72 14 C80 20 84 28 86 34 Z"
+              fill="#c1121f" stroke="#6a040f" stroke-width="3"/>
+        <rect x="28" y="28" width="62" height="13" rx="6.5" fill="#ffffff" stroke="#6a040f" stroke-width="2.5"/>
+        <circle cx="88" cy="26" r="8" fill="#ffffff" stroke="#6a040f" stroke-width="2.5"/>
+    </g>
+</svg>
