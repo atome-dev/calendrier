@@ -1,0 +1,125 @@
+/* ============================================================
+   AMBIANCE DE NOËL (tout le mois de décembre)
+
+   Activée par la classe html.christmas, posée dans le <head>
+   quand la date du jour est en décembre (ou forcée avec ?noel).
+   Tout est scopé par html.christmas et enfermé dans @media screen :
+   hors décembre, et à l'impression, rien ne change.
+   Fonctionne avec les deux modes d'affichage (classique / moderne).
+   ============================================================ */
+
+@media screen {
+
+    /* ---------- Guirlande lumineuse sous l'en-tête ---------- */
+
+    html.christmas .calendar-header {
+        position: relative;
+    }
+
+    html.christmas .calendar-header::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -7px;
+        height: 12px;
+        pointer-events: none;
+        z-index: 2;
+        background:
+            radial-gradient(circle at 12px 6px, #e11d48 3.5px, transparent 4.5px) 0 0 / 96px 12px repeat-x,
+            radial-gradient(circle at 36px 6px, #f59e0b 3.5px, transparent 4.5px) 0 0 / 96px 12px repeat-x,
+            radial-gradient(circle at 60px 6px, #16a34a 3.5px, transparent 4.5px) 0 0 / 96px 12px repeat-x,
+            radial-gradient(circle at 84px 6px, #2563eb 3.5px, transparent 4.5px) 0 0 / 96px 12px repeat-x;
+        filter: drop-shadow(0 0 3px rgba(255, 220, 120, 0.8));
+        animation: christmas-twinkle 1.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes christmas-twinkle {
+        from { opacity: 0.55; }
+        to   { opacity: 1; }
+    }
+
+    /* ---------- Titre ---------- */
+
+    html.christmas .calendar-title::before {
+        content: "🎄 ";
+    }
+
+    html.christmas .calendar-title::after {
+        content: " 🎁";
+    }
+
+    /* ---------- Colonne de décembre ---------- */
+
+    html.christmas .month-header.month-december {
+        background: linear-gradient(to bottom, #c8102e, #9b0c23);
+        color: #ffffff;
+        border-bottom-color: #14532d;
+    }
+
+    html.christmas .month-header.month-december::before,
+    html.christmas .month-header.month-december::after {
+        content: "❄";
+        margin: 0 6px;
+        opacity: 0.85;
+    }
+
+    /* Réveillon et jour de Noël */
+    html.christmas .day-row.christmas-eve .day-saint::after {
+        content: " ✨";
+    }
+
+    html.christmas .day-row.christmas-day .day-saint::before {
+        content: "🎅 ";
+    }
+
+    /* ---------- Neige ---------- */
+
+    .christmas-snow {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 50;
+    }
+
+    .christmas-snow span {
+        position: absolute;
+        top: -2em;
+        color: #ffffff;
+        text-shadow: 0 0 3px rgba(100, 130, 170, 0.7);
+        user-select: none;
+        animation-name: christmas-fall;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+    }
+
+    /* Fond clair du mode classique : flocons bleutés pour rester visibles. */
+    html.christmas:not([data-theme="modern"]) .christmas-snow span {
+        color: #b6cde6;
+        text-shadow: 0 0 2px rgba(60, 90, 130, 0.5);
+    }
+
+    @keyframes christmas-fall {
+        from { transform: translate3d(0, 0, 0) rotate(0deg); }
+        to   { transform: translate3d(var(--drift, 30px), 110vh, 0) rotate(360deg); }
+    }
+
+    /* Mouvement réduit demandé : pas de neige ni de clignotement. */
+    @media (prefers-reduced-motion: reduce) {
+        .christmas-snow {
+            display: none;
+        }
+
+        html.christmas .calendar-header::after {
+            animation: none;
+            opacity: 1;
+        }
+    }
+}
+
+@media print {
+    .christmas-snow {
+        display: none;
+    }
+}

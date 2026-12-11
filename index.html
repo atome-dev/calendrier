@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/popup.css">
+  <link rel="stylesheet" href="css/christmas.css">
 
   <!-- Applique le mode mémorisé avant le premier rendu, pour éviter un flash du thème classique.
        ponytail: lit localStorage seul (même valeur que le cookie écrit par setCookie) ;
@@ -39,6 +40,11 @@
         document.documentElement.dataset.theme = 'modern';
       }
     } catch (e) {}
+
+    // Ambiance de Noël pendant tout le mois de décembre (?noel pour la prévisualiser).
+    if (new Date().getMonth() === 11 || /[?&]noel\b/.test(location.search)) {
+      document.documentElement.classList.add('christmas');
+    }
   </script>
 
   <!-- Données structurées Schema.org (Application + FAQ pour les Rich Snippets) -->

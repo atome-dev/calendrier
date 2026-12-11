@@ -114,6 +114,31 @@ function setupThemeSwitch() {
     });
 }
 
+// --- Ambiance de Noël (décembre) ---
+
+// Fait tomber quelques flocons, uniquement si html.christmas est posé dans le <head>.
+function setupChristmas() {
+    if (!document.documentElement.classList.contains('christmas')) return;
+
+    const snow = document.createElement('div');
+    snow.className = 'christmas-snow';
+    snow.setAttribute('aria-hidden', 'true');
+
+    const FLAKES = ['❄', '❅', '❆', '•'];
+    for (let i = 0; i < 40; i++) {
+        const flake = document.createElement('span');
+        flake.textContent = FLAKES[i % FLAKES.length];
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.fontSize = `${0.5 + Math.random() * 0.9}rem`;
+        flake.style.opacity = (0.4 + Math.random() * 0.5).toFixed(2);
+        flake.style.animationDuration = `${9 + Math.random() * 12}s`;
+        flake.style.animationDelay = `${-Math.random() * 20}s`;
+        flake.style.setProperty('--drift', `${Math.round(Math.random() * 80 - 40)}px`);
+        snow.appendChild(flake);
+    }
+    document.body.appendChild(snow);
+}
+
 // --- Calcul des Jours Fériés Français (Mobiles et Fixes) ---
 
 function getFrenchHolidays(year) {
@@ -276,6 +301,7 @@ function renderCalendar() {
         const monthHeader = document.createElement('div');
         monthHeader.className = 'month-header';
         monthHeader.textContent = MONTH_NAMES_FR[m];
+        if (m === 11) monthHeader.classList.add('month-december');
         monthCol.appendChild(monthHeader);
 
         const daysList = document.createElement('div');
@@ -299,6 +325,8 @@ function renderCalendar() {
                 if (dayOfWeek === 0) dayRow.classList.add('sunday');
                 if (holidays[dateKey]) dayRow.classList.add('holiday');
                 if (dateKey === todayStr) dayRow.classList.add('today');
+                if (m === 11 && dayNum === 24) dayRow.classList.add('christmas-eve');
+                if (m === 11 && dayNum === 25) dayRow.classList.add('christmas-day');
 
                 // --- 1. Sous-colonnes continues pour les vacances scolaires ---
                 if (activeSelectedZones.length > 0) {
@@ -436,6 +464,7 @@ document.addEventListener('keydown', (e) => {
 // Initialisation au chargement de la page
 document.addEventListener('DOMContentLoaded', async () => {
     setupThemeSwitch();
+    setupChristmas();
     loadSavedZones();
     await loadVacationsData();
     setupEventListeners();
